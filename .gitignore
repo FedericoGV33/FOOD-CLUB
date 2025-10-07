@@ -1,0 +1,16 @@
+# SO / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Builds / dependencias
+node_modules/
+dist/
+build/
+
+# Vercel / entornos
+.vercel/
+.env
+.env.local
+.env.*.local

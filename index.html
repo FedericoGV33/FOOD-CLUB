@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FOOD CLUB</title>
+    <!-- Opcional: tipografía Inter (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./Carpeta CSS/style.css" />
+    <!-- JS con defer (no hace falta DOMContentLoaded) -->
+    <script src="./Carpeta JS/main.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav id="top-nav" aria-label="Primary">
+        <button
+          id="btn-nav-toggle"
+          class="nav-toggle"
+          aria-label="Open menu"
+          aria-controls="nav-menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <div class="brand" aria-label="Site title">FOOD CLUB</div>
+
+        <div id="nav-menu" class="nav-menu">
+          <a href="#/products" aria-current="page">Products</a>
+          <a href="#/recipes">Recipes</a>
+          <a href="#/daily">Dish of the day</a>
+          <a href="#/prep">Prep list</a>
+          <a href="#/orders">Order list</a>
+          <a href="#/frankies">Frankies</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section id="products" aria-labelledby="products-title">
+        <h2 id="products-title">Products</h2>
+
+        <form id="product-form" autocomplete="off">
+          <fieldset>
+            <legend>Add product</legend>
+            <label>
+              Name
+              <input
+                id="p-name"
+                name="name"
+                type="text"
+                minlength="2"
+                required
+              />
+            </label>
+            <label>
+              Unit (e.g. kg, lt, pcs)
+              <input id="p-unit" name="unit" type="text" required />
+            </label>
+            <label>
+              Stock
+              <input
+                id="p-stock"
+                name="stock"
+                type="number"
+                min="0"
+                step="1"
+                required
+              />
+            </label>
+            <label>
+              Min stock
+              <input
+                id="p-min"
+                name="minStock"
+                type="number"
+                min="0"
+                step="1"
+                required
+              />
+            </label>
+            <button type="submit" id="btn-add-product">Add</button>
+            <button type="button" id="btn-clear-products">
+              Clear all the items
+            </button>
+          </fieldset>
+        </form>
+
+        <!-- Filters / utilities (opcional, útil para la rúbrica de eventos) -->
+        <div id="product-tools">
+          <input
+            id="p-search"
+            type="search"
+            placeholder="Search product by name..."
+          />
+          <button type="button" id="btn-show-reorder">
+            Show items to reorder
+          </button>
+          <button type="button" id="btn-show-all">Show all items</button>
+          <button
+            type="button"
+            id="btn-toggle-list"
+            aria-expanded="true"
+            aria-controls="product-list"
+          >
+            ☰ Hide list
+          </button>
+        </div>
+
+        <div id="product-list" aria-live="polite"></div>
+      </section>
+
+      <hr />
+
+      <section id="recipes" aria-labelledby="recipes-title">
+        <h2 id="recipes-title">Recipes</h2>
+
+        <form id="recipe-form" autocomplete="off">
+          <fieldset>
+            <legend>Add recipe</legend>
+            <label>
+              Name
+              <input
+                id="r-name"
+                name="name"
+                type="text"
+                minlength="2"
+                required
+              />
+            </label>
+            <label>
+              Steps (optional)
+              <textarea
+                id="r-steps"
+                name="steps"
+                rows="3"
+                placeholder="Procedure..."
+              ></textarea>
+              <div id="ingredient-builder">
+                <label>
+                  Ingredient
+                  <input
+                    id="r-prod-search"
+                    type="text"
+                    placeholder="Search product by name..."
+                    autocomplete="off"
+                  />
+                  <ul
+                    id="r-prod-suggest"
+                    class="suggest-list"
+                    role="listbox"
+                    aria-label="Product suggestions"
+                  ></ul>
+                </label>
+                <label>
+                  Qty
+                  <input id="r-qty" type="number" min="0.1" step="0.1" />
+                </label>
+                <button type="button" id="btn-add-ingredient">
+                  Add ingredient
+                </button>
+              </div>
+
+              <ul id="ingredient-list"></ul>
+            </label>
+            <button type="submit" id="btn-add-recipe">Add recipe</button>
+          </fieldset>
+        </form>
+        <div id="recipe-tools">
+          <input
+            id="r-search"
+            type="search"
+            placeholder="Search recipe by name..."
+          />
+          <button
+            type="button"
+            id="btn-toggle-recipes"
+            aria-expanded="true"
+            aria-controls="recipe-list"
+          >
+            ☰ Hide recipes
+          </button>
+        </div>
+        <div id="recipe-list" aria-live="polite"></div>
+      </section>
+
+      <section id="daily" aria-labelledby="daily-title">
+        <h2 id="daily-title">Dish of the Day</h2>
+
+        <!-- Sub navegación interna -->
+        <nav id="dotd-subnav" aria-label="DOTD views">
+          <button type="button" data-view="today" aria-current="page">
+            Today
+          </button>
+          <button type="button" data-view="week">Week</button>
+          <button type="button" data-view="ideas">Ideas</button>
+        </nav>
+
+        <!-- VISTA: Today -->
+        <div id="dotd-today" class="dotd-view">
+          <form id="dotd-today-form" autocomplete="off">
+            <fieldset>
+              <legend>Plan for today</legend>
+              <div class="grid-2">
+                <label>
+                  Date
+                  <input id="dt-date" type="date" />
+                </label>
+                <label>
+                  Service
+                  <select id="dt-service">
+                    <option value="lunch" selected>Lunch</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Dish title
+                <input
+                  id="dt-title"
+                  type="text"
+                  placeholder="e.g., Meatballs with mash"
+                />
+              </label>
+              <label>
+                Notes (optional)
+                <textarea
+                  id="dt-notes"
+                  rows="2"
+                  placeholder="Leftovers from today / received from branch..."
+                ></textarea>
+              </label>
+              <div class="grid-3">
+                <label>
+                  Source
+                  <select id="dt-source">
+                    <option value="fresh">Fresh</option>
+                    <option value="leftover">Leftover</option>
+                    <option value="received">Received from branch</option>
+                  </select>
+                </label>
+                <label>
+                  Status
+                  <select id="dt-status">
+                    <option value="planned" selected>Planned</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="served">Served</option>
+                  </select>
+                </label>
+                <label>
+                  Portions (optional)
+                  <input id="dt-portions" type="number" min="1" step="1" />
+                </label>
+              </div>
+              <div class="actions">
+                <button type="submit" id="btn-today-save">Save</button>
+                <button type="button" id="btn-today-clear">Clear</button>
+              </div>
+            </fieldset>
+          </form>
+
+          <div id="dotd-today-card"></div>
+        </div>
+
+        <!-- VISTA: Week -->
+        <div id="dotd-week" class="dotd-view is-hidden">
+          <div class="dotd-week-toolbar">
+            <button type="button" id="btn-week-prev">← Prev week</button>
+            <div class="week-range"><span id="week-label"></span></div>
+            <button type="button" id="btn-week-next">Next week →</button>
+          </div>
+
+          <div
+            class="dotd-week-grid"
+            id="dotd-week-grid"
+            aria-live="polite"
+          ></div>
+
+          <div class="dotd-week-actions">
+            <button type="button" id="btn-week-copy">Copy last week</button>
+            <button type="button" id="btn-week-clear">Clear week</button>
+          </div>
+        </div>
+
+        <!-- VISTA: Ideas -->
+        <div id="dotd-ideas" class="dotd-view is-hidden">
+          <form id="dotd-idea-form" autocomplete="off">
+            <fieldset>
+              <legend>Add idea</legend>
+              <label>
+                Name
+                <input
+                  id="idea-name"
+                  type="text"
+                  placeholder="e.g., Pasta bolognese"
+                />
+              </label>
+              <label>
+                Tags (comma separated)
+                <input
+                  id="idea-tags"
+                  type="text"
+                  placeholder="pasta, beef, gluten"
+                />
+              </label>
+              <div class="actions">
+                <button type="submit">Add idea</button>
+              </div>
+            </fieldset>
+          </form>
+
+          <div class="idea-tools">
+            <input
+              id="idea-search"
+              type="search"
+              placeholder="Search ideas..."
+            />
+          </div>
+
+          <div id="dotd-idea-list" aria-live="polite"></div>
+        </div>
+      </section>
+      <section id="prep" aria-labelledby="prep-title" hidden>
+        <h2 id="prep-title">Prep list</h2>
+        <p>Coming soon…</p>
+      </section>
+
+      <section id="orders" aria-labelledby="orders-title" hidden>
+        <h2 id="orders-title">Order list</h2>
+        <p>Coming soon…</p>
+      </section>
+
+      <section id="frankies" aria-labelledby="frankies-title" hidden>
+        <h2 id="frankies-title">Frankies</h2>
+        <p>Coming soon…</p>
+      </section>
+    </main>
+
+    <!--TEMPLATES (para clonar desde JS sin HTML inline)-->
+    <template id="product-card-template">
+      <article class="product-card">
+        <header class="card-header">
+          <h3 class="p-name"></h3>
+          <small class="p-id" hidden></small>
+        </header>
+        <p class="p-meta">
+          <span class="p-stock"></span>
+          <span class="p-unit"></span>
+          <span class="p-min"></span>
+        </p>
+        <div class="card-actions">
+          <button class="btn-update" type="button">Update stock</button>
+          <button class="btn-delete" type="button">Delete</button>
+        </div>
+        <!-- Mini form inline para actualizar stock -->
+        <form class="inline-update" hidden>
+          <input
+            class="u-new-stock"
+            name="newStock"
+            type="number"
+            min="0"
+            step="1"
+            aria-label="New stock"
+          />
+          <button class="u-save" type="submit">Save</button>
+          <button class="u-cancel" type="button">Cancel</button>
+        </form>
+        <footer class="card-footer">
+          <strong class="reorder-flag" hidden>⚠ Needs reorder</strong>
+        </footer>
+      </article>
+    </template>
+
+    <template id="recipe-card-template">
+      <article class="recipe-card">
+        <button class="btn-card-close" type="button" aria-label="Close" hidden>
+          ×
+        </button>
+        <header class="card-header">
+          <h3 class="r-name"></h3>
+          <small class="r-id" hidden></small>
+        </header>
+        <p class="r-steps"></p>
+        <ul class="r-ingredients"></ul>
+        <div class="card-actions">
+          <div class="scale-tools">
+            <input
+              class="scale-input"
+              type="number"
+              min="0.1"
+              step="0.1"
+              placeholder="× times recipe…"
+              aria-label="Times multiplier"
+            />
+            <button class="btn-apply-scale" type="button">Apply ×</button>
+            <button class="btn-reset-scale" type="button">Reset ×1</button>
+          </div>
+
+          <!-- NUEVO -->
+          <button class="btn-edit-recipe" type="button">Edit</button>
+          <button class="btn-consume" type="button">Consume</button>
+          <button class="btn-delete-recipe" type="button">Delete</button>
+        </div>
+      </article>
+    </template>
+    <!-- Template: Day card (Week/Today render) -->
+    <template id="dotd-day-card-template">
+      <article class="dotd-day-card">
+        <header class="card-header">
+          <div class="d-date"></div>
+          <small class="d-status-badge"></small>
+        </header>
+        <h3 class="d-title"></h3>
+        <p class="d-notes"></p>
+        <p class="d-meta">
+          <span class="d-source"></span>
+          <span class="d-portions"></span>
+        </p>
+        <div class="card-actions">
+          <button type="button" class="btn-edit-day">Edit</button>
+          <button type="button" class="btn-clear-day">Clear</button>
+        </div>
+
+        <!-- Inline editor (hidden by default) -->
+        <form class="day-inline-edit" hidden>
+          <label>
+            Dish title
+            <input class="e-title" type="text" />
+          </label>
+          <label>
+            Notes
+            <textarea class="e-notes" rows="2"></textarea>
+          </label>
+          <div class="grid-3">
+            <label>
+              Source
+              <select class="e-source">
+                <option value="fresh">Fresh</option>
+                <option value="leftover">Leftover</option>
+                <option value="received">Received</option>
+              </select>
+            </label>
+            <label>
+              Status
+              <select class="e-status">
+                <option value="planned">Planned</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="served">Served</option>
+              </select>
+            </label>
+            <label>
+              Portions
+              <input class="e-portions" type="number" min="1" step="1" />
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="e-save">Save</button>
+            <button type="button" class="e-cancel">Cancel</button>
+          </div>
+        </form>
+      </article>
+    </template>
+
+    <!-- Template: Idea card -->
+    <template id="dotd-idea-card-template">
+      <article class="idea-card">
+        <h4 class="i-name"></h4>
+        <p class="i-tags"></p>
+        <small class="i-stats"></small>
+        <div class="card-actions">
+          <button type="button" class="btn-use-idea">Use today</button>
+          <button type="button" class="btn-delete-idea">Delete</button>
+        </div>
+      </article>
+    </template>
+    <div id="sr-msg" class="sr-only" aria-live="polite"></div>
+  </body>
+</html>

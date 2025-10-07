@@ -1,0 +1,859 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell,
+    "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.5;
+  color: #0f172a;
+  background: #f8fafc;
+  padding-top: var(--nav-h); /* ⬅️ movido aquí */
+}
+
+:root {
+  --nav-h: 52px;
+  --accent: #2563eb;
+  --accent-600: #1d4ed8;
+  --danger: #dc2626;
+  --ok: #16a34a;
+  --card-bg: #ffffff;
+  --muted: #64748b;
+  --ring: #93c5fd;
+  --border: #e2e8f0;
+  --danger-600: #b91c1c;
+  --danger-700: #991b1b;
+  --danger-ring: rgba(220, 38, 38, 0.35);
+  --btn-h: 36px;
+  --btn-min-w: 9.5rem;
+}
+
+header,
+main,
+section {
+  padding: 1rem;
+}
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 1.25rem 0 0.75rem;
+}
+
+form fieldset {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  background: #fff;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="search"],
+textarea,
+select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: #fff;
+  outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+#product-tools {
+  margin: 0.75rem 0 1rem;
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 1fr auto;
+}
+
+.form-msg {
+  margin-top: 0.5rem;
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+button {
+  cursor: pointer;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  transition: transform 0.02s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+button:hover {
+  background: #f1f5f9;
+}
+button:active {
+  transform: translateY(1px);
+}
+
+#btn-add-product,
+#btn-add-recipe {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+#btn-add-product:hover,
+#btn-add-recipe:hover {
+  background: var(--accent-600);
+  border-color: var(--accent-600);
+}
+
+/* Botones de acción en cards */
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+/* Botones destructivos: base + hover/active/focus */
+.btn-delete,
+.btn-delete-recipe {
+  color: #fff;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+/* Hover: un rojo más oscuro, SIN volverse gris */
+.btn-delete:hover,
+.btn-delete-recipe:hover {
+  background: var(--danger-600);
+  border-color: var(--danger-600);
+  color: #fff;
+  filter: none; /* quita el brightness para no ensuciar el color */
+}
+
+/* Active: aún más oscuro */
+.btn-delete:active,
+.btn-delete-recipe:active {
+  background: var(--danger-700);
+  border-color: var(--danger-700);
+}
+
+/* Accesibilidad en foco */
+.btn-delete:focus-visible,
+.btn-delete-recipe:focus-visible {
+  box-shadow: 0 0 0 3px var(--danger-ring);
+}
+
+#product-list,
+#recipe-list {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) {
+  #product-list,
+  #recipe-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  #product-list,
+  #recipe-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.product-card,
+.recipe-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 0.9rem;
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.05);
+  display: grid;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.p-id,
+.r-id {
+  color: var(--muted);
+}
+
+.p-meta {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+.p-meta .p-unit,
+.p-meta .p-min {
+  color: var(--muted);
+}
+
+.reorder-flag {
+  color: var(--danger);
+}
+
+.inline-update {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.r-ingredients {
+  margin: 0.2rem 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+  list-style: disc;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+  border-radius: 0.5rem;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 1rem 0;
+}
+small {
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.empty-card {
+  background: var(--card-bg);
+  border: 1px dashed var(--border);
+  border-radius: 1rem;
+  padding: 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+.empty-card h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  color: #0f172a;
+}
+.empty-card p {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+.empty-card .actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.scale-tools {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.scale-input {
+  max-width: 9rem;
+}
+
+.edit-panel {
+  border-top: 1px solid var(--border);
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  display: grid;
+  gap: 0.6rem;
+  background: #fff;
+  border-radius: 0.5rem;
+}
+
+.edit-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+.edit-row .prod-name {
+  color: #0f172a;
+}
+.edit-row input[type="number"] {
+  max-width: 7rem;
+}
+
+.edit-add {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.edit-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+/* Modo edición de la card de receta */
+.recipe-card .edit-panel {
+  display: none;
+}
+.recipe-card.is-editing .edit-panel {
+  display: grid;
+}
+
+.recipe-card.is-editing .r-ingredients,
+.recipe-card.is-editing .scale-tools {
+  display: none;
+}
+
+.insufficient-flag {
+  color: var(--danger);
+  font-weight: 600;
+  margin-left: 0.35rem;
+}
+.missing-flag {
+  color: #9a3412;
+  font-weight: 600;
+  margin-left: 0.35rem;
+}
+#recipe-tools {
+  margin: 0.75rem 0 1rem;
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 1fr auto;
+}
+/* Autocomplete para ingredientes */
+#ingredient-builder label {
+  position: relative;
+  .edit-suggest-wrap {
+    position: relative;
+  }
+} /* para anclar el dropdown */
+
+.suggest-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 10;
+  display: none;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  max-height: 240px;
+  overflow: auto;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.08);
+}
+.suggest-list.show {
+  display: block;
+}
+.suggest-list li {
+  list-style: none;
+}
+.suggest-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+.suggest-item:hover,
+.suggest-item.is-active {
+  background: #f1f5f9;
+}
+
+/* Navbar fijo */
+#top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  background: #f8fafc; /* tu fondo */
+  border-bottom: 1px solid var(--border);
+}
+body {
+  padding-top: var(--nav-h);
+}
+
+#top-nav .brand {
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: 1.05rem;
+}
+
+/* Botón hamburguesa */
+.nav-toggle {
+  cursor: pointer;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 1rem;
+}
+
+/* Contenedor de links (cerrado por defecto en mobile) */
+.nav-menu {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--nav-h);
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.08);
+  padding: 0.5rem;
+  /* layout columna en mobile */
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+#top-nav.is-open .nav-menu {
+  display: flex;
+}
+
+#top-nav .nav-menu a {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  color: var(--muted);
+}
+#top-nav .nav-menu a[aria-current="page"] {
+  color: #fff;
+  background: var(--accent);
+}
+
+/* Desktop: mostrar links siempre, esconder botón */
+@media (min-width: 721px) {
+  #top-nav {
+    grid-template-columns: 1fr auto 1fr;
+  } /* brand centro simétrico */
+  .nav-menu {
+    justify-self: end;
+  }
+  .nav-toggle {
+    display: none;
+  }
+  .nav-menu {
+    position: static;
+    display: flex !important; /* siempre visible en desktop */
+    flex-direction: row;
+    gap: 0.75rem;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  #top-nav .nav-menu a {
+    padding: 0.4rem 0.7rem;
+  }
+}
+
+/* Sombra cuando hacés scroll (si activaste el JS de sombra) */
+#top-nav.is-stuck {
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.08);
+}
+
+/* Títulos largos: hasta 2 líneas */
+.p-name,
+.r-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+/* Steps: hasta 4 líneas (ajustable a 3 si querés) */
+.r-steps {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+/* Ingredientes con nombres raros/larrrgos no rompen la línea */
+.r-ingredients li {
+  overflow-wrap: anywhere;
+}
+
+textarea {
+  resize: vertical; /* ⬅️ solo alto, no ancho */
+  max-width: 100%; /* ⬅️ no se sale del contenedor */
+  max-height: 40vh; /* ⬅️ tope razonable; ajustá a gusto */
+  overflow: auto; /* ⬅️ scroll interno si hace falta */
+}
+
+/* Evita que el input empuje y genere overflow en grids de herramientas */
+#product-tools input[type="search"],
+#recipe-tools input[type="search"] {
+  min-width: 0;
+}
+/* El dropdown se ancla al wrapper del input en el editor */
+.edit-suggest-wrap {
+  position: relative;
+}
+
+.edit-suggest-wrap .suggest-list {
+  position: absolute;
+  top: calc(100% + 0.25rem); /* justo debajo del input */
+  left: 0;
+  right: 0;
+  z-index: 100; /* por encima de la card */
+}
+/* Fila "Ver más..." dentro del dropdown */
+.suggest-list .suggest-more {
+  border-top: 1px solid var(--border);
+  margin-top: 0.25rem;
+  padding-top: 0.25rem;
+}
+
+.suggest-more-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0.45rem 0.75rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  color: var(--accent);
+}
+.suggest-more-btn:hover {
+  background: #f1f5f9;
+}
+/* Botón Ver más/menos para Steps */
+.btn-steps-toggle {
+  margin-top: 0.25rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+.btn-steps-toggle:hover {
+  background: #f1f5f9;
+}
+
+/* Cuando está expandido, quitamos el clamp */
+.r-steps.expanded {
+  display: block; /* anula el -webkit-box */
+  -webkit-line-clamp: unset;
+  max-height: none;
+  overflow: visible;
+}
+/* Bandera de ingrediente faltante (editor y vista) */
+.missing-flag {
+  color: #9a3412; /* ámbar */
+  font-weight: 700;
+  margin-right: 0.35rem; /* espacio antes del nombre */
+}
+/* Botones siempre del mismo tamaño y sin romper línea */
+.card-actions button,
+.edit-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--btn-h);
+  min-width: var(--btn-min-w);
+  padding: 0 0.9rem; /* ya no dependemos del alto vía padding */
+  white-space: nowrap; /* el texto no pasa a 2 líneas */
+  flex: 0 0 auto; /* no se estiran para ocupar más ancho */
+}
+
+/* Evita que el contenedor "estire" botones cuando la card crece */
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center; /* centra verticalmente cuando hay wrap */
+}
+/* Input de escala con ancho controlado para no empujar botones */
+.scale-input {
+  width: 140px;
+  max-width: 40%;
+  min-width: 120px;
+}
+
+/* Botones de escala con el mismo criterio de tamaño */
+.scale-tools button {
+  height: var(--btn-h);
+  min-width: 8.5rem; /* un poco menos si querés */
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+/* El área de “add” en el editor no debe empujar */
+.edit-add {
+  align-items: center;
+}
+.edit-add .edit-qty {
+  max-width: 7rem;
+}
+
+/* Por si algún texto largo intenta afectar layout del contenedor */
+.recipe-card,
+.product-card {
+  overflow: hidden; /* ya lo tenías, lo reforzamos aquí al final */
+}
+/* Transición suave y altura anclada al navbar */
+.recipe-card {
+  position: relative;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.2s ease;
+  scroll-margin-top: calc(var(--nav-h) + 12px); /* al hacer scrollIntoView */
+}
+
+/* Cuando una receta está expandida en desktop: ocupa todo el ancho del grid */
+#recipe-list.recipes-expanded .recipe-card.is-expanded {
+  grid-column: 1 / -1;
+  box-shadow: 0 8px 28px rgba(2, 6, 23, 0.16);
+  transform: scale(1.01);
+}
+
+/* Ocultar las demás cards cuando hay una expandida */
+#recipe-list.recipes-expanded .recipe-card:not(.is-expanded) {
+  display: none;
+}
+
+/* Botón X de cierre, visible solo en expandido/modal */
+.btn-card-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 1.1rem;
+  line-height: 1;
+  display: none; /* hidden por defecto; JS quita el [hidden] */
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+.recipe-card.is-expanded .btn-card-close,
+.recipe-card.is-modal .btn-card-close {
+  display: inline-flex;
+}
+
+/* MODO MODAL (móvil) */
+.recipe-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.45);
+  z-index: 999; /* detrás de la card modal */
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.recipe-modal-backdrop.is-open {
+  opacity: 1;
+}
+
+.recipe-card.is-modal {
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  right: 0;
+  top: var(--nav-h);
+  bottom: 0;
+  margin: 0;
+  border-radius: 0;
+  overflow: auto;
+  box-shadow: 0 12px 34px rgba(2, 6, 23, 0.22);
+  transform: translateY(8px);
+  opacity: 0;
+  transition: transform 0.35s ease, opacity 0.25s ease, box-shadow 0.35s ease;
+}
+.recipe-card.is-modal.is-open {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Body sin scroll cuando hay modal */
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* Breakpoint: en desktop NO usamos modal; expandimos dentro de la sección */
+@media (min-width: 721px) {
+  .recipe-card.is-modal {
+    position: static; /* no debería usarse, JS evita este modo en desktop */
+  }
+}
+/* Subnav interna DOTD */
+#dotd-subnav {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+  flex-wrap: wrap;
+}
+#dotd-subnav button {
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--muted);
+}
+#dotd-subnav button[aria-current="page"] {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* Layouts pequeños */
+.grid-2 {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 1fr 1fr;
+}
+.grid-3 {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 720px) {
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Week toolbar y grid */
+.dotd-week-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.dotd-week-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 700px) {
+  .dotd-week-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Cards DOTD */
+.dotd-day-card,
+.idea-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 0.9rem;
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.05);
+  display: grid;
+  gap: 0.45rem;
+}
+.dotd-day-card .d-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.dotd-day-card .d-notes {
+  color: var(--muted);
+  margin: 0;
+}
+.dotd-day-card .d-meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.dotd-day-card .d-status-badge {
+  color: var(--muted);
+}
+
+/* Hoy resaltado */
+.dotd-day-card.is-today {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+}
+
+/* Ideas */
+.idea-tools {
+  margin: 0.75rem 0;
+}
+.idea-card .i-tags {
+  color: var(--muted);
+  margin: 0;
+}
+.idea-card .i-stats {
+  color: var(--muted);
+}
+
+/* Ocultación genérica reutilizada */
+.dotd-view.is-hidden {
+  display: none !important;
+}
